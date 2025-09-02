@@ -8,14 +8,14 @@ const Blog = () => {
 
   const scrollLeft = () => {
     scrollContainerRef.current?.scrollBy({
-      left: -340,
+      left: -1864, // Width to scroll 3 cards (600px each) + gaps (32px each)
       behavior: 'smooth'
     })
   }
 
   const scrollRight = () => {
     scrollContainerRef.current?.scrollBy({
-      left: 340,
+      left: 1864, // Width to scroll 3 cards + gaps
       behavior: 'smooth'
     })
   }
@@ -36,12 +36,15 @@ const Blog = () => {
         <div className="relative">
           <div 
             ref={scrollContainerRef}
-            className="flex gap-8 overflow-x-auto scroll-smooth pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-transparent"
+            className="flex gap-8 overflow-x-auto scroll-smooth pb-4 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-transparent snap-x snap-mandatory"
+            style={{ scrollSnapType: 'x mandatory' }}
           >
-            {blogPosts.map((post) => (
+            {blogPosts.map((post, index) => (
               <article 
                 key={post.id}
-                className="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-row min-w-[600px] md:min-w-[600px] lg:min-w-[600px] h-72 flex-shrink-0"
+                className={`bg-white shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-row w-[600px] h-72 flex-shrink-0 ${
+                  index % 3 === 0 ? 'snap-start' : ''
+                }`}
               >
                 <div className="w-72 h-72 overflow-hidden flex-shrink-0">
                   <img 
@@ -81,7 +84,7 @@ const Blog = () => {
           </div>
 
           {/* Navigation Buttons */}
-          {blogPosts.length > 1 && (
+          {blogPosts.length > 3 && (
             <div className="flex justify-center gap-4 mt-4">
               <button
                 onClick={scrollLeft}

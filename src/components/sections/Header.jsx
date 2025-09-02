@@ -63,12 +63,12 @@ const Header = () => {
             </button>
           </li>
           <li>
-            <button 
-              onClick={() => handleNavClick('portfolio')}
+            <Link 
+              to="/portfolio"
               className="text-gray-700 hover:text-black hover:underline transition-colors"
             >
               Portfolio
-            </button>
+            </Link>
           </li>
           <li>
             <button 
@@ -129,12 +129,13 @@ const Header = () => {
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNavClick('portfolio')}
+                <Link 
+                  to="/portfolio"
+                  onClick={() => setIsMenuOpen(false)}
                   className="text-gray-700 hover:text-black transition-colors"
                 >
                   Portfolio
-                </button>
+                </Link>
               </li>
               <li>
                 <button 
